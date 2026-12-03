@@ -85,8 +85,8 @@ I am still adding tests for the booking flow itself, like double booking and can
 ```bash
 git clone https://github.com/rezaziaei28/Appointly.git
 docker-compose up --build
-docker-compose exec backend python manage.py migrate
-docker-compose exec backend python manage.py createsuperuser
+docker-compose exec backend python3 manage.py migrate
+docker-compose exec backend python3 manage.py createsuperuser
 ```
 
 ## Then open 
