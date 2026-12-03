@@ -17,9 +17,7 @@ COPY requirements.txt /app/
 # Install dependencies
 # Use Chabokan mirror because Docker Hub and PyPI are not available in Iran
 # Remove this and use the default PyPI when you have a DNS
-RUN pip install --no-cache-dir -r requirements.txt \
-    --index-url https://mirror2.chabokan.net/pypi/simple/ \
-    --trusted-host mirror2.chabokan.net
+RUN pip install -r requirements.txt
 
 
 # Copy the rest of the project
