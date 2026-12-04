@@ -28,6 +28,11 @@ EXPOSE 8000
 
 # Run Django development server
 # Run migrations, collect static files, and start server
+# CMD python manage.py migrate && \
+#     python manage.py collectstatic --noinput && \
+#     sh -c "python manage.py runserver 0.0.0.0:${PORT:-8000}"
+
 CMD python manage.py migrate && \
     python manage.py collectstatic --noinput && \
+    python manage.py shell -c "from accounts.models import User; phone='09123456789'; password='Admin@123456'; User.objects.filter(phone_number=phone).exists() or User.objects.create_superuser(phone_number=phone, password=password)" && \
     sh -c "python manage.py runserver 0.0.0.0:${PORT:-8000}"
