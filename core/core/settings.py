@@ -174,7 +174,15 @@ REST_FRAMEWORK = {
 #     }
 # }
 
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 
 # Redirect to this URL if user is not logged in
 LOGIN_URL = 'accounts:login'

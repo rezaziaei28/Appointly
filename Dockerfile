@@ -27,4 +27,7 @@ COPY core /app/
 EXPOSE 8000
 
 # Run Django development server
-CMD python manage.py migrate && sh -c "python manage.py runserver 0.0.0.0:${PORT:-8000}"
+# Run migrations, collect static files, and start server
+CMD python manage.py migrate && \
+    python manage.py collectstatic --noinput && \
+    sh -c "python manage.py runserver 0.0.0.0:${PORT:-8000}"
