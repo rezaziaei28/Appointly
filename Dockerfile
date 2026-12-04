@@ -33,7 +33,7 @@ EXPOSE 8000
 #     sh -c "python manage.py runserver 0.0.0.0:${PORT:-8000}"
 
 # Create media directory
-RUN mkdir -p /app/media/doctors
+RUN mkdir -p /media/doctors
 
 CMD python manage.py migrate && \
     python manage.py collectstatic --noinput && \
