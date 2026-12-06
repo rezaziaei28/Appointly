@@ -26,6 +26,9 @@ urlpatterns = [
     path('', include('booking.urls')),
     path('accounts/', include('accounts.urls')),   
     path('panel/', include('panel.urls')),
+
+    # robots.txt
+    path('robots.txt', include('robots.urls')),
 ]
 
 if settings.DEBUG:

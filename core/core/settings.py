@@ -53,6 +53,10 @@ INSTALLED_APPS = [
 
     # Django REST Framework
     "rest_framework", 
+
+    # robots.txt
+    'django.contrib.sites',  
+    'robots',
 ]
 
 MIDDLEWARE = [
@@ -163,16 +167,16 @@ REST_FRAMEWORK = {
     ]
 }
 
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.postgresql',
-#         'NAME': config('POSTGRES_DB', default='appointly_db'),
-#         'USER': config('POSTGRES_USER', default='appointly_user'),
-#         'PASSWORD': config('POSTGRES_PASSWORD', default='appointly_password'),
-#         'HOST': 'db', # Name of the service in docker compose
-#         'PORT': '5432',
-#     }
-# }
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': config('POSTGRES_DB', default='appointly_db'),
+        'USER': config('POSTGRES_USER', default='appointly_user'),
+        'PASSWORD': config('POSTGRES_PASSWORD', default='appointly_password'),
+        'HOST': 'db', # Name of the service in docker compose
+        'PORT': '5432',
+    }
+}
 
 
 STORAGES = {
@@ -186,3 +190,6 @@ STORAGES = {
 
 # Redirect to this URL if user is not logged in
 LOGIN_URL = 'accounts:login'
+
+
+SITE_ID = 1
