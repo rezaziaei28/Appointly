@@ -97,6 +97,17 @@ http://localhost:8000
 
 The core features of the project are complete. I built this mainly to practice building a real-world Django application, and I'm happy with how it turned out. The project is currently stable and I might add more features in the future if I have time, but the main goals are achieved.
 
+
+## Live Demo
+
+You can see a live demo of the project here: [Appointly Demo](https://appointly-1-k0lw.onrender.com/)
+
+**Note about the live demo:**
+The demo is hosted on Render's free tier. Because of this, there are a few limitations:
+- The service may take up to 50 seconds to wake up if it has been inactive.
+- The database is reset on each deployment, so you might see an empty state initially.
+- Uploaded images (like doctor photos) are not persistent due to Render's ephemeral filesystem. They work perfectly in a local development environment.
+
 ## License
 
 MIT License
