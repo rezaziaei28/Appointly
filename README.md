@@ -66,6 +66,9 @@ When building the doctor login, I first tried to check if a phone number belonge
 ### 8. Empty Images Crashing the Panel
 After I added the image upload for doctors, the panel crashed with a `ValueError` saying `The 'image' attribute has no file associated with it`. I realized that when a doctor signs up, they don't have an image yet, but my template was trying to access `doctor.image.url` directly. I fixed it by wrapping the image tag with `{% if doctor.image %}` and showing a default emoji or placeholder instead. Now the panel works fine even if the doctor hasn't uploaded a photo yet.
 
+### 9. Adding Sitemap and RSS Feed
+When I wanted to add a sitemap and RSS feed for the project, I ran into a `TemplateDoesNotExist` error. Django was looking for `sitemap.xml` but couldn't find it. I realized that the template file needs to be placed directly in the `template/` directory (not inside a subfolder like `template/sitemaps/`), and `APP_DIRS` in `TEMPLATES` settings must be set to `True`. After moving the file, both sitemap and RSS worked perfectly.
+
 ## Tests
 
 I wrote 15 tests covering the main parts:
