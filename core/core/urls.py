@@ -19,7 +19,9 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib.sitemaps.views import sitemap
+
 from booking.sitemaps import DoctorSitemap, SpecialtySitemap, StaticViewSitemap
+from booking.feeds import LatestDoctorsFeed
 
 sitemaps = {
     'doctors': DoctorSitemap,
@@ -42,6 +44,9 @@ urlpatterns = [
 
     # sitemaps
     path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
+
+    # rss feilds
+    path('rss/', LatestDoctorsFeed(), name='latest_doctors_feed'),
 ]
 
 if settings.DEBUG:
