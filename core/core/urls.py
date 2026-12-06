@@ -18,6 +18,16 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from django.contrib.sitemaps.views import sitemap
+from booking.sitemaps import DoctorSitemap, SpecialtySitemap, StaticViewSitemap
+
+sitemaps = {
+    'doctors': DoctorSitemap,
+    'specialties': SpecialtySitemap,
+    'static': StaticViewSitemap,
+}
+
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -29,6 +39,9 @@ urlpatterns = [
 
     # robots.txt
     path('robots.txt', include('robots.urls')),
+
+    # sitemaps
+    path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
 ]
 
 if settings.DEBUG:
